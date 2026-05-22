@@ -1,0 +1,61 @@
+# --- R ---
+.Rhistory
+.Rapp.history
+.RData
+.Ruserdata
+.Rproj.user/
+*.Rproj
+*-Ex.R
+*.tar.gz
+*.utf8.md
+*.knit.md
+
+# Rendered notebooks (regenerate via `make`)
+analysis/*.html
+analysis/*.pdf
+analysis/*.ipynb
+analysis/*.log
+analysis/*-tikzDictionary
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.ipynb_checkpoints/
+.python-version
+
+# --- renv ---
+# Track renv.lock + renv/activate.R + renv/settings.json; ignore the library.
+renv/library/
+renv/local/
+renv/cellar/
+renv/python/
+renv/staging/
+
+# --- Data ---
+# Raw + intermediate data are never committed. Track structure via .gitkeep.
+data/original/*
+data/processed/*
+data/derived/*
+!data/original/.gitkeep
+!data/processed/.gitkeep
+!data/derived/.gitkeep
+
+# Reports + outputs: track folder, not artifacts.
+output/figures/*
+output/tables/*
+output/results/*
+reports/*
+!output/figures/.gitkeep
+!output/tables/.gitkeep
+!output/results/.gitkeep
+!reports/.gitkeep
+
+# --- OS / editor ---
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*~

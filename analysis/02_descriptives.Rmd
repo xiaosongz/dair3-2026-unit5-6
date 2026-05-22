@@ -1,0 +1,37 @@
+---
+title: "02 — Descriptives"
+output: html_document
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+library(here)
+library(dplyr)
+source(here("R", "helpers.R"))
+source(here("R", "data_load.R"))
+source(here("R", "viz.R"))
+```
+
+# Purpose
+
+Cohort-level descriptives: counts, marginal distributions, and any
+year-stratified totals that the main analysis assumes.
+
+# Load
+
+```{r load, eval = FALSE}
+df <- load_cases()
+```
+
+# N counts
+
+```{r counts, eval = FALSE}
+df %>% count(year)
+df %>% count(example)
+```
+
+# Marginal figure
+
+```{r fig-marginal, eval = FALSE}
+# Replace with the actual marginal of interest
+```

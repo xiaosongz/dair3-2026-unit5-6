@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+title: "dair3-2026-unit5-6 template"
+message: "If you use this template, please cite it as below."
+type: software
+authors:
+  - family-names: Zhang
+    given-names: Xiaosong
+license: MIT
+repository-code: "https://github.com/xiaosongz/dair3-2026-unit5-6"
+abstract: >
+  Template project for DAIR3 (2026) Unit 5-6. Combines a make-driven
+  numbered-notebook pipeline with layered R/Python organization, renv
+  pinning, and an optional R-package skeleton for stabilized methods.

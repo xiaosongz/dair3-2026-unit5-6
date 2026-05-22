@@ -1,0 +1,12 @@
+Package: exampleMethods
+Title: Stabilized Methods For The Project
+Version: 0.0.0.9000
+Authors@R:
+    person("Your", "Name", , "you@example.com", role = c("aut", "cre"))
+Description: Skeleton R package for promoting stabilized analysis
+    helpers out of the project's R/ directory. Replace this Description
+    with the actual scope once the first function is migrated in.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.0

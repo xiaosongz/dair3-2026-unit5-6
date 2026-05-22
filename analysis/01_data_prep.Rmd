@@ -1,0 +1,50 @@
+---
+title: "01 — Data preparation"
+output: html_document
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+library(here)
+library(dplyr)
+library(arrow)
+source(here("R", "helpers.R"))
+```
+
+# Purpose
+
+Ingest raw inputs from `data/original/`, apply project-specific cleaning,
+and write derived analytic tables to `data/derived/` for downstream stages.
+
+> Replace this section with the project-specific narrative. Document
+> every non-obvious filter, cast, or recode here — the prose lives with
+> the code so a reviewer can audit the chain end-to-end.
+
+# Inputs
+
+```{r inputs}
+raw_path <- here("data", "original", "REPLACE_ME.csv")
+```
+
+# Pipeline
+
+```{r ingest, eval = FALSE}
+df <- readr::read_csv(raw_path) %>%
+  filter(year %in% ANALYTIC_YEARS)
+
+## TODO: project-specific cleaning steps
+```
+
+# Write derived table
+
+```{r write, eval = FALSE}
+out_path <- here("data", "derived", "cases.parquet")
+arrow::write_parquet(df, out_path)
+```
+
+# Sanity checks
+
+```{r sanity, eval = FALSE}
+nrow(df)
+df %>% count(year)
+```

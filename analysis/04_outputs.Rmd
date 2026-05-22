@@ -1,0 +1,42 @@
+---
+title: "04 — Outputs (figures + tables)"
+output: html_document
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+library(here)
+library(dplyr)
+library(gt)
+source(here("R", "helpers.R"))
+source(here("R", "viz.R"))
+```
+
+# Purpose
+
+Read the saved results from `03_main_analysis.Rmd` and render the final
+figures + tables into `output/figures/` and `output/tables/`. This is
+the only stage allowed to write into `output/`.
+
+# Load saved results
+
+```{r load, eval = FALSE}
+rates <- readRDS(here("output", "results", "primary_rates.rds"))
+```
+
+# Figure 1
+
+```{r fig1, eval = FALSE}
+p <- fig_stratum_rates(rates, group_col = example,
+                       title = "Rate by stratum, 95% Wilson CI")
+save_fig(p, "fig1_stratum_rates")
+```
+
+# Table 1
+
+```{r tab1, eval = FALSE}
+tab <- rates %>%
+  mutate(across(c(p, lower, upper), ~ fmt_pct(., digits = 1))) %>%
+  gt::gt()
+gt::gtsave(tab, here("output", "tables", "tab1_stratum_rates.html"))
+```

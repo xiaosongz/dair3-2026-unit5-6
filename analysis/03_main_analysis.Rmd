@@ -1,0 +1,44 @@
+---
+title: "03 — Main analysis"
+output: html_document
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+library(here)
+library(dplyr)
+source(here("R", "helpers.R"))
+source(here("R", "data_load.R"))
+source(here("R", "metrics.R"))
+```
+
+# Purpose
+
+Primary inferential analysis. This notebook should compute every number
+that appears in the deliverable. Robustness checks and exploration belong
+in `05_appendix.Rmd` (optional).
+
+# Load
+
+```{r load, eval = FALSE}
+df <- load_cases()
+```
+
+# Primary estimate
+
+```{r primary, eval = FALSE}
+rates <- stratum_rates(df, group_col = example, outcome_col = outcome)
+rates
+```
+
+# Trend test
+
+```{r trend, eval = FALSE}
+trend_test(df, group_col = example, outcome_col = outcome)
+```
+
+# Save results
+
+```{r save, eval = FALSE}
+saveRDS(rates, here("output", "results", "primary_rates.rds"))
+```
